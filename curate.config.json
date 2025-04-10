@@ -50,44 +50,7 @@
       "outputs": {
         "stream": {
           "enabled": true,
-          "transform": [
-            {
-              "plugin": "@curatedotfun/object-transform",
-              "config": {
-                "mappings": {
-                  "source": "https://x.com/{{username}}/status/{{tweetId}}",
-                  "content": "{{content}}",
-                  "author": "{{username}}",
-                  "notes": "{{curator.notes}}",
-                  "submittedAt": "{{submittedAt}}"
-                }
-              }
-            },
-            {
-              "plugin": "@curatedotfun/ai-transform",
-              "config": {
-                "prompt": "Summarize the content into a concise news flash, incorporating relevant details from the curator's notes. Maintain a neutral, third-person tone. Mention the author if relevant, or simply convey the information. When processing social media-style content, convert @mentions into markdown links in the format: [@username](https://x.com/username). Ensure all mentions are accurately linked and preserve their original intent.",
-                "apiKey": "{OPENROUTER_API_KEY}",
-                "schema": {
-                  "title": {
-                    "type": "string",
-                    "description": "Title derived from summary of content"
-                  },
-                  "summary": {
-                    "type": "string",
-                    "description": "Summary of content influenced by curator notes"
-                  },
-                  "tags": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "Relevant tags for the content"
-                  }
-                }
-              }
-            }
-          ],
+          "transform": [],
           "distribute": [
             {
               "transform": [
